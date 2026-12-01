@@ -59,7 +59,7 @@ export default class FilterSearchParams<
 
   append<
     K extends KeyAsString<Schema>,
-    V extends (Schema[K] extends string ? Schema[K] : string),
+    V extends Schema[K] extends string ? Schema[K] : string,
   >(name: K, value: V): void {
     super.append(name, value);
     this.options.onAppend?.(name, value, this.safeInstance);
@@ -67,7 +67,7 @@ export default class FilterSearchParams<
 
   delete<
     K extends KeyAsString<Schema>,
-    V extends (Schema[K] extends string ? Schema[K] : string),
+    V extends Schema[K] extends string ? Schema[K] : string,
   >(name: K, value?: V): void {
     super.delete(name, value);
     this.options.onDelete?.(name, value, this.safeInstance);
@@ -83,14 +83,14 @@ export default class FilterSearchParams<
 
   has<
     K extends KeyAsString<Schema>,
-    V extends (Schema[K] extends string ? Schema[K] : string),
+    V extends Schema[K] extends string ? Schema[K] : string,
   >(name: K, value?: V): boolean {
     return super.has(name, value);
   }
 
   set<
     K extends KeyAsString<Schema>,
-    V extends (Schema[K] extends string ? Schema[K] : string),
+    V extends Schema[K] extends string ? Schema[K] : string,
   >(name: K, value: V): void {
     super.set(name, value);
     this.options.onSet?.(name, value, this.safeInstance);
