@@ -16,10 +16,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
  * - `"darkLight"` Component is styled dark-colored in light mode and light-colored in dark mode
  */
 export type ContentComponentColor =
-  | 'light'
-  | 'dark'
-  | 'lightDark'
-  | 'darkLight';
+  'light' | 'dark' | 'lightDark' | 'darkLight';
 
 export type HeaderItemVisibility = {
   menu?: boolean;

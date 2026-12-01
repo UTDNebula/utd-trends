@@ -7,5 +7,4 @@ type GenericFetchedDataDone<T> = {
   data: T;
 };
 export type GenericFetchedData<T> =
-  | GenericFetchedDataError
-  | GenericFetchedDataDone<T>;
+  GenericFetchedDataError | GenericFetchedDataDone<T>;
