@@ -77,14 +77,17 @@ export async function GET(request: Request) {
 
   if (!rmp?.ratings) {
     return NextResponse.json(
-      { message: 'error', data: 'No ratings found' },
-      { status: 500 },
+      { message: 'error', data: 'Professor not found on Rate My Professors.' },
+      { status: 404 },
     );
   }
   if (rmp.ratings.edges.length < 5) {
     return NextResponse.json(
-      { message: 'error', data: 'Not enough ratings for a summary' },
-      { status: 500 },
+      {
+        message: 'error',
+        data: "This professor doesn't have enough reviews for an AI summary yet.",
+      },
+      { status: 404 },
     );
   }
 
