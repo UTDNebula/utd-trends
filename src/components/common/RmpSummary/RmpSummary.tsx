@@ -44,9 +44,11 @@ type Props = {
   legacyId: string;
 };
 
+const GENERIC_ERROR = 'Problem loading AI review summary.';
+
 export default function RmpSummary({ open, searchQuery, legacyId }: Props) {
   const [summary, setSummary] = useState<string | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const status = !open
     ? 'closed'
@@ -70,18 +72,25 @@ export default function RmpSummary({ open, searchQuery, legacyId }: Props) {
       method: 'GET',
       next: { revalidate: 3600 },
     })
-      .then((res) => res.json())
-      .then((data) => {
+      .then(async (res) => {
+        const data = await res.json();
         if (cancelled) return;
 
+        // 404 errors have prettier looking errors defined in api/rmpSummary/route.ts
+        if (res.status === 404) {
+          setError(data.data);
+          return;
+        }
         if (data.message !== 'success') {
-          setError(true);
+          // a non 404 error happened (could be 500), which could be an
+          // internal error message, so just return a generic error for the users
+          setError(GENERIC_ERROR);
           return;
         }
         setSummary(data.data);
       })
       .catch(() => {
-        if (!cancelled) setError(true);
+        if (!cancelled) setError(GENERIC_ERROR);
       });
 
     return () => {
@@ -92,7 +101,7 @@ export default function RmpSummary({ open, searchQuery, legacyId }: Props) {
   if (status === 'error') {
     return (
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p>Problem loading AI review summary.</p>
+        <p>{error}</p>
         <Link
           href={'https://www.ratemyprofessors.com/professor/' + legacyId}
           target="_blank"
