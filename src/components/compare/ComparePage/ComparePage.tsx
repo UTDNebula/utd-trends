@@ -4,7 +4,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import { Button, Typography } from '@mui/material';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import BaseCard from '@/components/common/BaseCard/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import Compare from '@/components/compare/Compare/Compare';
 
 export default function ComparePage() {

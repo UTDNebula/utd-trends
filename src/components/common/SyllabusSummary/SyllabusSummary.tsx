@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import BaseCard from '@/components/common/BaseCard/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import { type SearchQuery } from '@/types/SearchQuery';
 
 const MAX_VISIBLE_ROWS = 2;

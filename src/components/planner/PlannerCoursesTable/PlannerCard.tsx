@@ -24,7 +24,7 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import React, { useState } from 'react';
-import BaseCard from '@/components/common/BaseCard/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import SingleGradesInfo from '@/components/common/SingleGradesInfo/SingleGradesInfo';
 import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
 import { calculateGrades } from '@/modules/fetchGrades';

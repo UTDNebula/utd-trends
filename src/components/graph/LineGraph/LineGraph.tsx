@@ -6,7 +6,7 @@ import type { ApexOptions } from 'apexcharts';
 import dynamic from 'next/dynamic';
 import React, { use, useState } from 'react';
 import { FiltersContext } from '@/app/dashboard/FilterContext';
-import BaseCard from '@/components/common/BaseCard/BaseCard';
+import BaseCard from '@nebula-library/components/BaseCard';
 import { FullscreenCloseIcon } from '@/components/icons/FullscreenCloseIcon/fullscreenCloseIcon';
 import { FullscreenOpenIcon } from '@/components/icons/FullscreenOpenIcon/fullscreenOpenIcon';
 import { compareColors } from '@/modules/colors';
