@@ -1,9 +1,3 @@
-import FilterChip from '@/components/search/Filters/base/FilterChip';
-import type { FilterBarChipProps } from '@/modules/filters';
-import {
-  displaySectionTypeName,
-  othersSentinalValue,
-} from '@/modules/sections';
 import {
   Checkbox,
   Divider,
@@ -12,6 +6,12 @@ import {
   MenuList,
   Tooltip,
 } from '@mui/material';
+import FilterChip from '@/components/search/Filters/base/FilterChip';
+import type { FilterBarChipProps } from '@/modules/filters';
+import {
+  displaySectionTypeName,
+  othersSentinalValue,
+} from '@/modules/sections';
 
 const selectAllSentinelValue = 'select-all';
 

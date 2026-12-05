@@ -1,7 +1,7 @@
+import { MenuItem, MenuList, Tooltip } from '@mui/material';
 import FilterChip from '@/components/search/Filters/base/FilterChip';
 import { setFilterParams, type FilterBarChipProps } from '@/modules/filters';
 import { displaySemesterName } from '@/modules/semesters';
-import { MenuItem, MenuList, Tooltip } from '@mui/material';
 
 type AvailabilityFilterChipProps = FilterBarChipProps<{
   enabled: boolean;

@@ -1,10 +1,3 @@
-import FilterChip from '@/components/search/Filters/base/FilterChip';
-import type { FilterBarChipProps } from '@/modules/filters';
-import {
-  compareSemesters,
-  displaySemesterName,
-  getRecentSemesters,
-} from '@/modules/semesters';
 import {
   Checkbox,
   Divider,
@@ -13,6 +6,13 @@ import {
   MenuList,
   Tooltip,
 } from '@mui/material';
+import FilterChip from '@/components/search/Filters/base/FilterChip';
+import type { FilterBarChipProps } from '@/modules/filters';
+import {
+  compareSemesters,
+  displaySemesterName,
+  getRecentSemesters,
+} from '@/modules/semesters';
 
 type SemesterFilterChipProps = FilterBarChipProps<{
   semesters: string[];

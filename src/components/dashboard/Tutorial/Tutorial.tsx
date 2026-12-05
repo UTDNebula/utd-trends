@@ -1,6 +1,5 @@
 'use client';
 
-import usePersistantState from '@/modules/usePersistantState';
 import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import HelpOutlinedIcon from '@mui/icons-material/HelpOutlined';
@@ -23,6 +22,7 @@ import React, {
   useState,
   type ReactNode,
 } from 'react';
+import usePersistantState from '@/modules/usePersistantState';
 
 const cacheIndex = 0; //Increment this to open the popup for all users on next deployment
 

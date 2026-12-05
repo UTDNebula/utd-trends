@@ -39,6 +39,7 @@
     "google-auth-library": "^10.7.0",
     "graphology": "^0.26.0",
     "html2canvas-pro": "^2.0.4",
+    "nebula-library": "file:src/nebula-library",
     "next": "^16.2.9",
     "react": "^19.2.7",
     "react-apexcharts": "^2.1.1",

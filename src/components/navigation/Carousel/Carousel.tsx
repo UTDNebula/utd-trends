@@ -1,9 +1,9 @@
 'use client';
 
-import { useSharedState } from '@/app/SharedStateProvider';
-import { TabNavMenu } from '@/components/navigation/TabNavMenu/TabNavMenu';
 import { AnimatePresence, motion } from 'framer-motion';
 import React, { useState } from 'react';
+import { useSharedState } from '@/app/SharedStateProvider';
+import { TabNavMenu } from '@/components/navigation/TabNavMenu/TabNavMenu';
 
 interface CarouselProps {
   names: React.ReactNode;

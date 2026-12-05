@@ -1,10 +1,10 @@
+import Image from 'next/image';
+import React from 'react';
+import NebulaLogo from '@nebula-library/components/logos/NebulaLogo';
 import Background from '@/../public/background.png';
-import NebulaLogo from '@/components/icons/NebulaLogo/NebulaLogo';
 import PlannerButton from '@/components/planner/PlannerButton/PlannerButton';
 import { FilterChipSkeleton } from '@/components/search/Filters/base/FilterChip';
 import { LoadingSearchBar } from '@/components/search/SearchBar/SearchBar';
-import Image from 'next/image';
-import React from 'react';
 
 /**
  * Returns the home page with Nebula Branding, waved background, and SearchBar Components

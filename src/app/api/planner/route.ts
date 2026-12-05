@@ -1,5 +1,5 @@
-import { fetchSearchResult } from '@/modules/fetchSearchResult';
 import { NextResponse } from 'next/server';
+import { fetchSearchResult } from '@/modules/fetchSearchResult';
 
 export async function GET(request: Request) {
   const API_KEY = process.env.NEBULA_API_KEY;

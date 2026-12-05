@@ -1,5 +1,9 @@
 'use client';
 
+import SearchIcon from '@mui/icons-material/Search';
+import { Button } from '@mui/material';
+import Link from 'next/link';
+import React, { use, useEffect, useState } from 'react';
 import { FiltersContext } from '@/app/dashboard/FilterContext';
 import { useSharedState } from '@/app/SharedStateProvider';
 import CompareTable from '@/components/compare/CompareTable/CompareTable';
@@ -8,10 +12,6 @@ import LineGraph from '@/components/graph/LineGraph/LineGraph';
 import GraphToggle from '@/components/navigation/GraphToggle/GraphToggle';
 import { calculateGrades, type GradesSummary } from '@/modules/fetchGrades';
 import { searchQueryLabel } from '@/types/SearchQuery';
-import SearchIcon from '@mui/icons-material/Search';
-import { Button } from '@mui/material';
-import Link from 'next/link';
-import React, { use, useEffect, useState } from 'react';
 
 function convertNumbersToPercents(distribution: GradesSummary): number[] {
   const total = distribution.total;

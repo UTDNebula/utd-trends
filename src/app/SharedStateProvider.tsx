@@ -1,5 +1,6 @@
 'use client';
 
+import React, { createContext, useContext, useState } from 'react';
 import { compareColors, plannerColors } from '@/modules/colors';
 import usePersistantState from '@/modules/usePersistantState';
 import {
@@ -14,7 +15,6 @@ import {
   type SearchQueryMultiSection,
   type SearchResult,
 } from '@/types/SearchQuery';
-import React, { createContext, useContext, useState } from 'react';
 
 type SetterValue<T> = T | ((prev: T) => T);
 type Setter<T> = (value: SetterValue<T>) => void;

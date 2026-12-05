@@ -1,3 +1,4 @@
+import ListItemText from '@mui/material/ListItemText';
 import FilterList, {
   type FilterListItem,
 } from '@/components/search/Filters/base/FilterList';
@@ -7,7 +8,6 @@ import {
   displaySectionTypeName,
   othersSentinalValue,
 } from '@/modules/sections';
-import ListItemText from '@mui/material/ListItemText';
 
 const selectAllSentinelValue = 'select-all';
 

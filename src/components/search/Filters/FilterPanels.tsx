@@ -1,5 +1,5 @@
-import type { SearchResult } from '@/types/SearchQuery';
 import Divider from '@mui/material/Divider';
+import type { SearchResult } from '@/types/SearchQuery';
 import AvailabilityFilterPanel from './Panels/AvailabilityFilterPanel';
 import MinFilterPanel from './Panels/MinFilterPanel';
 import SectionTypeFilterPanel from './Panels/SectionTypeFilterPanel';

@@ -1,10 +1,10 @@
+import ListItemText from '@mui/material/ListItemText';
 import FilterList, {
   type FilterListItem,
 } from '@/components/search/Filters/base/FilterList';
 import FilterPanel from '@/components/search/Filters/base/FilterPanel';
 import { setFilterParams, type FilterModalPanelProps } from '@/modules/filters';
 import { displaySemesterName } from '@/modules/semesters';
-import ListItemText from '@mui/material/ListItemText';
 
 type AvailabilityFilterPanelProps = FilterModalPanelProps<{
   enabled: boolean;

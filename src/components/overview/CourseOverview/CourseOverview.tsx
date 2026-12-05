@@ -1,5 +1,7 @@
 'use client';
 
+import { Skeleton } from '@mui/material';
+import React from 'react';
 import { useSharedState } from '@/app/SharedStateProvider';
 import SingleGradesInfo, {
   LoadingSingleGradesInfo,
@@ -8,8 +10,6 @@ import type { Course } from '@/modules/fetchCourse';
 import { calculateGrades, type GradesData } from '@/modules/fetchGrades';
 import type { GenericFetchedData } from '@/types/GenericFetchedData';
 import { searchQueryLabel, type SearchQuery } from '@/types/SearchQuery';
-import { Skeleton } from '@mui/material';
-import React from 'react';
 
 export function LoadingCourseOverview() {
   const courseComponent = (

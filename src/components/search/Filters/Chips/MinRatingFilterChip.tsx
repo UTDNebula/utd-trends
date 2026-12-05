@@ -1,3 +1,4 @@
+import { MenuItem, MenuList, Tooltip } from '@mui/material';
 import Rating from '@/components/common/Rating/Rating';
 import FilterChip from '@/components/search/Filters/base/FilterChip';
 import {
@@ -7,7 +8,6 @@ import {
   type FilterBarChipProps,
 } from '@/modules/filters';
 import type { SearchResult } from '@/types/SearchQuery';
-import { MenuItem, MenuList, Tooltip } from '@mui/material';
 
 type MinRatingFilterChipProps = FilterBarChipProps<{
   chosenSectionTypes: string[];

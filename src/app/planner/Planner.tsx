@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname, useSearchParams } from 'next/navigation';
+import React from 'react';
 import { useSharedState } from '@/app/SharedStateProvider';
 import Split from '@/components/common/Split/Split';
 import StickySide from '@/components/common/Split/StickySide';
@@ -11,8 +13,6 @@ import PlannerSchedule, {
   LoadingPlannerSchedule,
 } from '@/components/planner/PlannerSchedule/PlannerSchedule';
 import { useAvailabilityUrlSync } from '@/modules/useAvailabilityUrlSync';
-import { usePathname, useSearchParams } from 'next/navigation';
-import React from 'react';
 
 export function PlannerLoadingSkeleton() {
   return (

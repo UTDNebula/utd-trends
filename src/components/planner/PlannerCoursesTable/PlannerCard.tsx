@@ -1,22 +1,5 @@
 'use client';
 
-import BaseCard from '@/components/common/BaseCard/BaseCard';
-import SingleGradesInfo from '@/components/common/SingleGradesInfo/SingleGradesInfo';
-import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
-import { calculateGrades } from '@/modules/fetchGrades';
-import type { Sections, SectionsData } from '@/modules/fetchSections';
-import { useSearchResult } from '@/modules/plannerFetch';
-import { getLatestSyllabusSection } from '@/modules/sections';
-import {
-  convertToCourseOnly,
-  convertToProfOnly,
-  removeSection,
-  searchQueryLabel,
-  sectionCanOverlap,
-  type SearchQuery,
-  type SearchQueryMultiSection,
-  type SearchResult,
-} from '@/types/SearchQuery';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import BookIcon from '@mui/icons-material/Book';
 import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
@@ -41,6 +24,23 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import React, { useState } from 'react';
+import BaseCard from '@nebula-library/components/BaseCard';
+import SingleGradesInfo from '@/components/common/SingleGradesInfo/SingleGradesInfo';
+import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
+import { calculateGrades } from '@/modules/fetchGrades';
+import type { Sections, SectionsData } from '@/modules/fetchSections';
+import { useSearchResult } from '@/modules/plannerFetch';
+import { getLatestSyllabusSection } from '@/modules/sections';
+import {
+  convertToCourseOnly,
+  convertToProfOnly,
+  removeSection,
+  searchQueryLabel,
+  sectionCanOverlap,
+  type SearchQuery,
+  type SearchQueryMultiSection,
+  type SearchResult,
+} from '@/types/SearchQuery';
 
 export function LoadingPlannerCard() {
   return (

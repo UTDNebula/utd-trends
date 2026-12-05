@@ -1,25 +1,5 @@
 'use client';
 
-import { FiltersContext } from '@/app/dashboard/FilterContext';
-import { useSharedState } from '@/app/SharedStateProvider';
-import BaseCard from '@/components/common/BaseCard/BaseCard';
-import Rating from '@/components/common/Rating/Rating';
-import SingleGradesInfo from '@/components/common/SingleGradesInfo/SingleGradesInfo';
-import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
-import TableSortLabel from '@/components/common/TableSortLabel/TableSortLabel';
-import { gpaToColor, useRainbowColors } from '@/modules/colors';
-import { calculateGrades } from '@/modules/fetchGrades';
-import gpaToLetterGrade from '@/modules/gpaToLetterGrade';
-import { getLatestSyllabusSection } from '@/modules/sections';
-import { displaySemesterName } from '@/modules/semesters';
-import {
-  convertToCourseOnly,
-  convertToProfOnly,
-  searchQueryEqual,
-  searchQueryLabel,
-  type SearchQuery,
-  type SearchResult,
-} from '@/types/SearchQuery';
 import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
 import KeyboardArrowIcon from '@mui/icons-material/KeyboardArrowRight';
 import {
@@ -40,6 +20,26 @@ import {
 } from '@mui/material';
 import dynamic from 'next/dynamic';
 import React, { use, useMemo, useState } from 'react';
+import BaseCard from '@nebula-library/components/BaseCard';
+import { FiltersContext } from '@/app/dashboard/FilterContext';
+import { useSharedState } from '@/app/SharedStateProvider';
+import Rating from '@/components/common/Rating/Rating';
+import SingleGradesInfo from '@/components/common/SingleGradesInfo/SingleGradesInfo';
+import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
+import TableSortLabel from '@/components/common/TableSortLabel/TableSortLabel';
+import { gpaToColor, useRainbowColors } from '@/modules/colors';
+import { calculateGrades } from '@/modules/fetchGrades';
+import gpaToLetterGrade from '@/modules/gpaToLetterGrade';
+import { getLatestSyllabusSection } from '@/modules/sections';
+import { displaySemesterName } from '@/modules/semesters';
+import {
+  convertToCourseOnly,
+  convertToProfOnly,
+  searchQueryEqual,
+  searchQueryLabel,
+  type SearchQuery,
+  type SearchResult,
+} from '@/types/SearchQuery';
 
 const AddToPlanner = dynamic(() => import('./AddToPlanner'), {
   ssr: false,

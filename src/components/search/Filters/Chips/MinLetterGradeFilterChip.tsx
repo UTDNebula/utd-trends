@@ -1,3 +1,4 @@
+import { MenuItem, MenuList, Tooltip } from '@mui/material';
 import FilterChip from '@/components/search/Filters/base/FilterChip';
 import {
   filterMinGPAs,
@@ -7,7 +8,6 @@ import {
 } from '@/modules/filters';
 import gpaToLetterGrade from '@/modules/gpaToLetterGrade';
 import type { SearchResult } from '@/types/SearchQuery';
-import { MenuItem, MenuList, Tooltip } from '@mui/material';
 
 type MinLetterGradeFilterChipProps = FilterBarChipProps<{
   chosenSectionTypes: string[];

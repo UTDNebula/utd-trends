@@ -14,6 +14,7 @@ const createJestConfig = nextJest({
 const config: Config = {
   // Automatically clear mock calls, instances, contexts and results before every test
   clearMocks: true,
+  testPathIgnorePatterns: ['<rootDir>/src/nebula-library'],
 };
 
 export default createJestConfig(config);

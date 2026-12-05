@@ -1,15 +1,5 @@
 'use client';
 
-import { useSharedState } from '@/app/SharedStateProvider';
-import untyped_professor_to_alias from '@/data/professor_to_alias.json';
-import {
-  decodeSearchQueryLabel,
-  isCourseQuery,
-  removeDuplicates,
-  searchQueryEqual,
-  searchQueryLabel,
-  type SearchQuery,
-} from '@/types/SearchQuery';
 import HistoryToggleOffIcon from '@mui/icons-material/HistoryToggleOff';
 import SearchIcon from '@mui/icons-material/Search';
 import {
@@ -31,6 +21,16 @@ import React, {
   useTransition,
   type Key,
 } from 'react';
+import { useSharedState } from '@/app/SharedStateProvider';
+import untyped_professor_to_alias from '@/data/professor_to_alias.json';
+import {
+  decodeSearchQueryLabel,
+  isCourseQuery,
+  removeDuplicates,
+  searchQueryEqual,
+  searchQueryLabel,
+  type SearchQuery,
+} from '@/types/SearchQuery';
 
 const professor_to_alias = untyped_professor_to_alias as {
   [key: string]: string;

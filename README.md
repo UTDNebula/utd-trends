@@ -46,11 +46,24 @@ installation. To start, clone the repository, and then run `npm run dev` to laun
 a local development server at [`localhost:3000`](http://localhost:3000) by default.
 
 ```bash
-git clone https://github.com/UTDNebula/utd-trends.git
-cd utd-Trends
+git clone https://github.com/UTDNebula/utd-trends.git --recurse-submodules
+cd utd-trends
 npm install
 npm run dev
 ```
+
+> [!NOTE]
+> If you already cloned the repository but don't have the `src/nebula-library` folder, run the following command:
+>
+> ```bash
+> git submodule update --init --recursive
+> ```
+
+### Nebula Library
+
+When working in the `src/nebula-library` folder, you are working in a shared component library that is part of a nested Git repository.
+
+To contribute to this folder, see the [Nebula Library documentation](./src/nebula-library/docs/Contributing.md)
 
 ### Documentation
 

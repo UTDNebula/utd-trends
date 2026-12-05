@@ -1,4 +1,5 @@
-import BaseCard from '@/components/common/BaseCard/BaseCard';
+import React, { Suspense } from 'react';
+import BaseCard from '@nebula-library/components/BaseCard';
 import Compare from '@/components/compare/Compare/Compare';
 import Carousel from '@/components/navigation/Carousel/Carousel';
 import CourseOverview, {
@@ -13,7 +14,6 @@ import fetchGrades from '@/modules/fetchGrades';
 import fetchProfessor from '@/modules/fetchProfessor';
 import fetchRmp from '@/modules/fetchRmp';
 import { type SearchQuery, type SearchResult } from '@/types/SearchQuery';
-import React, { Suspense } from 'react';
 import ServerLeft from './ServerLeft';
 
 interface LoadingRightProps {
@@ -55,7 +55,7 @@ export function LoadingRight(props: LoadingRightProps) {
 
   return (
     <BaseCard
-      className={`${props.isMobile ? 'bg-transparent bg-none shadow-none overflow-visible' : ''}`}
+      className={`${props.isMobile ? 'bg-transparent dark:bg-transparent bg-none shadow-none overflow-visible' : ''}`}
     >
       <Carousel key={names.join()} names={names} isMobile={props.isMobile}>
         {tabs}
@@ -120,7 +120,7 @@ export default async function Right(props: Props) {
     tabs.push(
       <BaseCard
         key="professor"
-        className={`${props.isMobile ? 'p-6' : 'bg-transparent bg-none shadow-none'}`}
+        className={`${props.isMobile ? 'p-6' : 'bg-transparent dark:bg-transparent bg-none shadow-none'}`}
       >
         <ProfessorOverview
           professor={props.professors[0]}
@@ -138,7 +138,7 @@ export default async function Right(props: Props) {
     tabs.push(
       <BaseCard
         key="course"
-        className={`${props.isMobile ? 'p-6' : 'bg-transparent bg-none shadow-none'}`}
+        className={`${props.isMobile ? 'p-6' : 'bg-transparent dark:bg-transparent bg-none shadow-none'}`}
       >
         <CourseOverview
           course={props.courses[0]}
@@ -156,7 +156,7 @@ export default async function Right(props: Props) {
 
   return (
     <BaseCard
-      className={`${props.isMobile ? 'bg-transparent bg-none shadow-none overflow-visible' : ''}`}
+      className={`${props.isMobile ? 'bg-transparent dark:bg-transparent bg-none shadow-none overflow-visible' : ''}`}
     >
       <Carousel key={names.join()} names={names} isMobile={props.isMobile}>
         {tabs}

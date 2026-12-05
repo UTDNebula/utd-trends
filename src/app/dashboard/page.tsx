@@ -1,3 +1,10 @@
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from '@tanstack/react-query';
+import type { Metadata } from 'next';
+import React, { Suspense } from 'react';
 import Split from '@/components/common/Split/Split';
 import StickySide from '@/components/common/Split/StickySide';
 import ComparePage from '@/components/compare/ComparePage/ComparePage';
@@ -13,13 +20,6 @@ import {
   searchQuerySort,
   type SearchQuery,
 } from '@/types/SearchQuery';
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
-import type { Metadata } from 'next';
-import React, { Suspense } from 'react';
 import FiltersProvider from './FilterContext';
 import Right, { LoadingRight } from './Right';
 import ServerLeft from './ServerLeft';

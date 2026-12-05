@@ -17,8 +17,8 @@ The `LineGraph` component displays semester-wise GPA trends for one or more cour
 ### Example Usage
 
 ```tsx
-import { FiltersContext } from '@/app/dashboard/FilterContext';
 import React from 'react';
+import { FiltersContext } from '@/app/dashboard/FilterContext';
 import LineGraph from './LineGraph';
 
 const data = [
