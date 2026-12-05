@@ -10,7 +10,8 @@ module.exports = {
   importOrder: [
     '<BUILTIN_MODULES>', // Node.js built-in modules
     '<THIRD_PARTY_MODULES>', // Imports not matched by other special words or groups.
-    '^(@src)(/.*)$',
+    '^(@nebula-library)(/.*)$', // Nebula library
+    '^@(/.*)$',
     '^[.]', // relative imports
   ],
 };

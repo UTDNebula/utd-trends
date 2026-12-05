@@ -1,10 +1,3 @@
-import FilterPanel from '@/components/search/Filters/base/FilterPanel';
-import type { FilterModalPanelProps } from '@/modules/filters';
-import {
-  compareSemesters,
-  displaySemesterName,
-  getRecentSemesters,
-} from '@/modules/semesters';
 import {
   Checkbox,
   Divider,
@@ -15,6 +8,13 @@ import {
   MenuItem,
   Select,
 } from '@mui/material';
+import FilterPanel from '@/components/search/Filters/base/FilterPanel';
+import type { FilterModalPanelProps } from '@/modules/filters';
+import {
+  compareSemesters,
+  displaySemesterName,
+  getRecentSemesters,
+} from '@/modules/semesters';
 
 type SemesterFilterPanelProps = FilterModalPanelProps<{
   semesters: string[];

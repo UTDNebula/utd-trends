@@ -20,6 +20,7 @@
       "rsg-components/*": [
         "./node_modules/react-styleguidist/lib/client/rsg-components/*"
       ],
+      "@nebula-library/*": ["./src/nebula-library/*"],
       "@/*": ["./src/*"]
     },
     "verbatimModuleSyntax": true,

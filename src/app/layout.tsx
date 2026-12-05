@@ -1,9 +1,4 @@
 import '@/styles/globals.css';
-import GitHubButton from '@/components/common/GitHubButton/GitHubButton';
-import MobileNavBar from '@/components/navigation/MobileNavBar/MobileNavBar';
-import { fetchAvailableSemesters } from '@/modules/fetchSections';
-import { getCurrentSemester, getInWindowSemesters } from '@/modules/semesters';
-import theme from '@/modules/theme';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import { ThemeProvider } from '@mui/material/styles';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -11,6 +6,11 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import type { Metadata } from 'next';
 import { Bai_Jamjuree, Inter } from 'next/font/google';
 import React, { Suspense } from 'react';
+import GitHubButton from '@/components/common/GitHubButton/GitHubButton';
+import MobileNavBar from '@/components/navigation/MobileNavBar/MobileNavBar';
+import { fetchAvailableSemesters } from '@/modules/fetchSections';
+import { getCurrentSemester, getInWindowSemesters } from '@/modules/semesters';
+import theme from '@/modules/theme';
 import QueryProvider from './QueryProvider';
 import { SharedStateProvider } from './SharedStateProvider';
 

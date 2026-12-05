@@ -1,6 +1,3 @@
-import { useSharedState } from '@/app/SharedStateProvider';
-import { setAvailabilitySemester } from '@/modules/availability';
-import { displaySemesterName } from '@/modules/semesters';
 import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
 import {
   FormControl,
@@ -12,6 +9,9 @@ import {
 } from '@mui/material';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
+import { useSharedState } from '@/app/SharedStateProvider';
+import { setAvailabilitySemester } from '@/modules/availability';
+import { displaySemesterName } from '@/modules/semesters';
 
 export default function MyPlannerEmpty() {
   const { effectiveTeachingSemester, setTeachingSemester, availableSemesters } =

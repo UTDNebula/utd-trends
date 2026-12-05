@@ -1,3 +1,7 @@
+import BookIcon from '@mui/icons-material/Book';
+import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
+import { Badge, Checkbox, Tooltip } from '@mui/material';
 import { useSharedState } from '@/app/SharedStateProvider';
 import { hasConflict } from '@/components/planner/PlannerCoursesTable/PlannerCard';
 import { useSearchresults } from '@/modules/plannerFetch';
@@ -11,10 +15,6 @@ import {
   sectionCanOverlap,
   type SearchResult,
 } from '@/types/SearchQuery';
-import BookIcon from '@mui/icons-material/Book';
-import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
-import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import { Badge, Checkbox, Tooltip } from '@mui/material';
 
 type addToPlannerProps = {
   searchResult: SearchResult;

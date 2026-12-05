@@ -1,7 +1,7 @@
 'use client';
 
-import Header from '@/components/navigation/Header/Header';
 import React, { Suspense, useRef } from 'react';
+import Header from '@/components/navigation/Header/Header';
 import Planner, { PlannerLoadingSkeleton } from './Planner';
 import PlannerDownloadUI from './PlannerDownloadUI';
 

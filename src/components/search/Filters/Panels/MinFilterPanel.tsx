@@ -1,3 +1,12 @@
+import {
+  FormControl,
+  FormHelperText,
+  Grid,
+  InputLabel,
+  MenuItem,
+  Select,
+  type SelectChangeEvent,
+} from '@mui/material';
 import Rating from '@/components/common/Rating/Rating';
 import FilterPanel from '@/components/search/Filters/base/FilterPanel';
 import {
@@ -10,15 +19,6 @@ import {
 } from '@/modules/filters';
 import gpaToLetterGrade from '@/modules/gpaToLetterGrade';
 import type { SearchResult } from '@/types/SearchQuery';
-import {
-  FormControl,
-  FormHelperText,
-  Grid,
-  InputLabel,
-  MenuItem,
-  Select,
-  type SelectChangeEvent,
-} from '@mui/material';
 
 type MinFilterPanelProps = FilterModalPanelProps<{
   chosenSectionTypes: string[];

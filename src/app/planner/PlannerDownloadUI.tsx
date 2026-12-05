@@ -1,10 +1,10 @@
 'use client';
 
+import React from 'react';
 import { useSharedState } from '@/app/SharedStateProvider';
 import { UTDTrendsLogoStandalone } from '@/components/icons/UTDTrendsLogo/UTDTrendsLogo';
 import PlannerSchedule from '@/components/planner/PlannerSchedule/PlannerSchedule';
 import { displaySemesterName } from '@/modules/semesters';
-import React from 'react';
 
 export default function PlannerDownloadUI({
   downloadRef,

@@ -1,6 +1,5 @@
 'use client';
 
-import { useSharedState } from '@/app/SharedStateProvider';
 import { BookOutlined } from '@mui/icons-material';
 import BookIcon from '@mui/icons-material/Book';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
@@ -8,6 +7,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import { Badge, BottomNavigation, BottomNavigationAction } from '@mui/material';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useSharedState } from '@/app/SharedStateProvider';
 
 export default function MobileNavBar() {
   const router = useRouter();

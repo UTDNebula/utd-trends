@@ -1,8 +1,5 @@
 'use client';
 
-import { getSectionTypesFromSearchResults } from '@/modules/sections';
-import { getSemestersFromSearchResults } from '@/modules/semesters';
-import type { SearchResult } from '@/types/SearchQuery';
 import {
   createContext,
   useMemo,
@@ -11,6 +8,9 @@ import {
   type ReactNode,
   type SetStateAction,
 } from 'react';
+import { getSectionTypesFromSearchResults } from '@/modules/sections';
+import { getSemestersFromSearchResults } from '@/modules/semesters';
+import type { SearchResult } from '@/types/SearchQuery';
 import { useSharedState } from '../SharedStateProvider';
 
 export const FiltersContext = createContext<{

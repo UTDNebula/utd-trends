@@ -1,5 +1,9 @@
 'use client';
 
+import { Skeleton } from '@mui/material';
+import Image from 'next/image';
+import Link from 'next/link';
+import React, { useState } from 'react';
 import SingleGradesInfo, {
   LoadingSingleGradesInfo,
 } from '@/components/common/SingleGradesInfo/SingleGradesInfo';
@@ -10,10 +14,6 @@ import { calculateGrades, type GradesData } from '@/modules/fetchGrades';
 import type { Professor } from '@/modules/fetchProfessor';
 import type { RMP } from '@/modules/fetchRmp';
 import { searchQueryLabel, type SearchQuery } from '@/types/SearchQuery';
-import { Skeleton } from '@mui/material';
-import Image from 'next/image';
-import Link from 'next/link';
-import React, { useState } from 'react';
 
 export function LoadingProfessorOverview() {
   return (

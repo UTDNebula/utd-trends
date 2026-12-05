@@ -1,11 +1,5 @@
 'use client';
 
-import RmpSummary, {
-  LoadingRmpSummary,
-} from '@/components/common/RmpSummary/RmpSummary';
-import SyllabusSummary from '@/components/common/SyllabusSummary/SyllabusSummary';
-import type { RMP } from '@/modules/fetchRmp';
-import { isComboQuery, type SearchQuery } from '@/types/SearchQuery';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import {
   Chip,
@@ -17,6 +11,12 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import React, { useState } from 'react';
+import RmpSummary, {
+  LoadingRmpSummary,
+} from '@/components/common/RmpSummary/RmpSummary';
+import SyllabusSummary from '@/components/common/SyllabusSummary/SyllabusSummary';
+import type { RMP } from '@/modules/fetchRmp';
+import { isComboQuery, type SearchQuery } from '@/types/SearchQuery';
 
 export function LoadingSingleProfInfo() {
   const loadingTags = [

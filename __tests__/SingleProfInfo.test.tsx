@@ -3,8 +3,8 @@
  */
 
 import '@testing-library/jest-dom';
-import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
 import { render, screen } from '@testing-library/react';
+import SingleProfInfo from '@/components/common/SingleProfInfo/SingleProfInfo';
 import { mockRMP, mockRmpNoRatings } from '../mocks/RMP.mocks';
 import { mockSearchQuery } from '../mocks/SearchQuery.mocks';
 

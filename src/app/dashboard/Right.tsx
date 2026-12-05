@@ -1,3 +1,4 @@
+import React, { Suspense } from 'react';
 import BaseCard from '@/components/common/BaseCard/BaseCard';
 import Compare from '@/components/compare/Compare/Compare';
 import Carousel from '@/components/navigation/Carousel/Carousel';
@@ -13,7 +14,6 @@ import fetchGrades from '@/modules/fetchGrades';
 import fetchProfessor from '@/modules/fetchProfessor';
 import fetchRmp from '@/modules/fetchRmp';
 import { type SearchQuery, type SearchResult } from '@/types/SearchQuery';
-import React, { Suspense } from 'react';
 import ServerLeft from './ServerLeft';
 
 interface LoadingRightProps {

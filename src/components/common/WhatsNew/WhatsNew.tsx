@@ -1,6 +1,5 @@
 'use client';
 
-import usePersistantState from '@/modules/usePersistantState';
 import CloseIcon from '@mui/icons-material/Close';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import Badge from '@mui/material/Badge';
@@ -12,6 +11,7 @@ import Popover from '@mui/material/Popover';
 import Tooltip from '@mui/material/Tooltip';
 import Link from 'next/link';
 import React, { useContext, useEffect, useState, type ReactNode } from 'react';
+import usePersistantState from '@/modules/usePersistantState';
 import { fetchReleases, WhatsNewContext, type Feature } from './WhatsNewUtils';
 
 type WhatsNewContentsProps = { onClose?: () => void };

@@ -1,5 +1,18 @@
 'use client';
 
+import DownloadIcon from '@mui/icons-material/Download';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import ShareIcon from '@mui/icons-material/Share';
+import IconButton from '@mui/material/IconButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Snackbar from '@mui/material/Snackbar';
+import Tooltip from '@mui/material/Tooltip';
+import html2canvas from 'html2canvas-pro';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useSharedState } from '@/app/SharedStateProvider';
 import {
   WhatsNewBadge,
@@ -14,19 +27,6 @@ import Tutorial, {
 } from '@/components/dashboard/Tutorial/Tutorial';
 import PlannerButton from '@/components/planner/PlannerButton/PlannerButton';
 import { setAvailabilitySemester } from '@/modules/availability';
-import DownloadIcon from '@mui/icons-material/Download';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import ShareIcon from '@mui/icons-material/Share';
-import IconButton from '@mui/material/IconButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Snackbar from '@mui/material/Snackbar';
-import Tooltip from '@mui/material/Tooltip';
-import html2canvas from 'html2canvas-pro';
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { type HeaderProps } from './Header';
 
 export default function HeaderChildren(props: HeaderProps) {

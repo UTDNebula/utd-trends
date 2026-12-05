@@ -1,8 +1,8 @@
+import { Suspense } from 'react';
 import UTDTrendsLogoStandalone from '@/components/icons/UTDTrendsLogo/UTDTrendsLogo';
 import SearchBar, {
   LoadingSearchBar,
 } from '@/components/search/SearchBar/SearchBar';
-import { Suspense } from 'react';
 import { BaseHeader, type BaseHeaderProps } from './BaseHeader';
 import HeaderChildren from './HeaderChildren';
 

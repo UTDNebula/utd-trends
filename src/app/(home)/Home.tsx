@@ -1,5 +1,8 @@
 'use client';
 
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React, { useTransition } from 'react';
 import Background from '@/../public/background.png';
 import { useSharedState } from '@/app/SharedStateProvider';
 import NebulaLogo from '@/components/icons/NebulaLogo/NebulaLogo';
@@ -10,9 +13,6 @@ import SearchBar, {
   updateRecentSearches,
 } from '@/components/search/SearchBar/SearchBar';
 import { searchQueryLabel, type SearchQuery } from '@/types/SearchQuery';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import React, { useTransition } from 'react';
 
 /**
  * Returns the home page with Nebula Branding, waved background, and SearchBar Components

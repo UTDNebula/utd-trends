@@ -1,9 +1,9 @@
 'use client';
 
-import { type SearchQuery } from '@/types/SearchQuery';
 import { Skeleton, Tooltip, Typography } from '@mui/material';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
+import { type SearchQuery } from '@/types/SearchQuery';
 
 type LoadingRmpSummaryProps = {
   legacyId?: string;

@@ -1,5 +1,11 @@
 'use client';
 
+import {
+  useQueries,
+  useQuery,
+  type UseQueryResult,
+} from '@tanstack/react-query';
+import { useMemo } from 'react';
 import type { GenericFetchedData } from '@/types/GenericFetchedData';
 import {
   convertToCourseOnly,
@@ -11,12 +17,6 @@ import {
   type SearchQuery,
   type SearchResult,
 } from '@/types/SearchQuery';
-import {
-  useQueries,
-  useQuery,
-  type UseQueryResult,
-} from '@tanstack/react-query';
-import { useMemo } from 'react';
 import type { GradesData } from './fetchGrades';
 
 async function fetchSearchResult(query: SearchQuery) {

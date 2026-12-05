@@ -1,7 +1,5 @@
 'use client';
 
-import BaseCard from '@/components/common/BaseCard/BaseCard';
-import { type SearchQuery } from '@/types/SearchQuery';
 import {
   Button,
   Collapse,
@@ -18,6 +16,8 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
+import BaseCard from '@/components/common/BaseCard/BaseCard';
+import { type SearchQuery } from '@/types/SearchQuery';
 
 const MAX_VISIBLE_ROWS = 2;
 

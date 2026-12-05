@@ -1,3 +1,5 @@
+import { Tooltip } from '@mui/material';
+import React from 'react';
 import { useSharedState } from '@/app/SharedStateProvider';
 import {
   DAYS,
@@ -5,8 +7,6 @@ import {
 } from '@/components/planner/PlannerSchedule/PlannerSchedule';
 import { useSearchResult } from '@/modules/plannerFetch';
 import { type SearchQuery } from '@/types/SearchQuery';
-import { Tooltip } from '@mui/material';
-import React from 'react';
 
 interface PlannerSectionComponentProps {
   selectedSection: string;

@@ -1,15 +1,15 @@
 'use client';
 
-import { FiltersContext } from '@/app/dashboard/FilterContext';
-import { useSharedState } from '@/app/SharedStateProvider';
-import { clearAllFilters, type FilterDefaultsType } from '@/modules/filters';
-import { useAvailabilityUrlSync } from '@/modules/useAvailabilityUrlSync';
-import type { SearchResult } from '@/types/SearchQuery';
 import TuneIcon from '@mui/icons-material/Tune';
 import { Button, Chip, Grid, SwipeableDrawer } from '@mui/material';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname, useSearchParams } from 'next/navigation';
 import React, { use, useSyncExternalStore } from 'react';
+import { FiltersContext } from '@/app/dashboard/FilterContext';
+import { useSharedState } from '@/app/SharedStateProvider';
+import { clearAllFilters, type FilterDefaultsType } from '@/modules/filters';
+import { useAvailabilityUrlSync } from '@/modules/useAvailabilityUrlSync';
+import type { SearchResult } from '@/types/SearchQuery';
 import { FilterChipSkeleton } from './base/FilterChip';
 import { getFilterChipsArray } from './FilterChips';
 import FilterPanels from './FilterPanels';
