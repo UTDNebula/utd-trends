@@ -3,10 +3,10 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, { useTransition } from 'react';
+import ClubsLogoStandalone from '@nebula-library/components/logos/ClubsLogo';
+import NebulaLogo from '@nebula-library/components/logos/NebulaLogo';
 import Background from '@/../public/background.png';
 import { useSharedState } from '@/app/SharedStateProvider';
-import NebulaLogo from '@/components/icons/NebulaLogo/NebulaLogo';
-import UTDClubsLogo from '@/components/icons/UTDClubsLogo/UTDClubsLogo';
 import PlannerButton from '@/components/planner/PlannerButton/PlannerButton';
 import AvailabilityFilterChip from '@/components/search/Filters/Chips/AvailabilityFilterChip';
 import SearchBar, {
@@ -62,7 +62,7 @@ export default function Home() {
           rel="noreferrer"
           className="bg-royal dark:bg-cornflower-300 text-cornflower-50 dark:text-haiti rounded transition hover:scale-[1.01] text-center flex gap-2 items-center mr-auto"
         >
-          <UTDClubsLogo className="h-12 w-auto ml-1 fill-white dark:fill-haiti shrink-0" />
+          <ClubsLogoStandalone className="h-12 w-auto ml-1 fill-white dark:fill-haiti shrink-0" />
           <span className="my-3 mr-4">
             Discover student organizations on <b>UTD Clubs</b>!
           </span>

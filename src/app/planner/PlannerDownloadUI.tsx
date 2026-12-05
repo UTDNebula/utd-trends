@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
+import TrendsLogoStandalone from '@nebula-library/components/logos/TrendsLogo';
 import { useSharedState } from '@/app/SharedStateProvider';
-import { UTDTrendsLogoStandalone } from '@/components/icons/UTDTrendsLogo/UTDTrendsLogo';
 import PlannerSchedule from '@/components/planner/PlannerSchedule/PlannerSchedule';
 import { displaySemesterName } from '@/modules/semesters';
 
@@ -21,7 +21,7 @@ export default function PlannerDownloadUI({
       <div className="flex flex-row mb-4 justify-start gap-2 pl-2 items-center">
         <div className="font-display flex gap-2 items-center select-none text-white">
           <div className="flex flex-row items-center max-sm:hidden">
-            <UTDTrendsLogoStandalone className="h-10 w-auto fill-white" />
+            <TrendsLogoStandalone className="h-10 w-auto fill-white" />
           </div>
           <div className="flex flex-col">
             <span className="whitespace-nowrap text-lg md:text-xl font-bold leading-5">

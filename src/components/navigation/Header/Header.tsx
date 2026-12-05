@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import UTDTrendsLogoStandalone from '@/components/icons/UTDTrendsLogo/UTDTrendsLogo';
+import TrendsLogoStandalone from '@nebula-library/components/logos/TrendsLogo';
 import SearchBar, {
   LoadingSearchBar,
 } from '@/components/search/SearchBar/SearchBar';
@@ -34,7 +34,7 @@ export default function Header(props: HeaderProps) {
 
   return (
     <BaseHeader
-      logoIcon={<UTDTrendsLogoStandalone />}
+      logoIcon={<TrendsLogoStandalone />}
       logoText={{ projectName: 'UTD TRENDS', byline: 'by Nebula Labs' }}
       searchBar={searchBar}
       itemVisibility={{
