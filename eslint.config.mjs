@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     'styleguide/build/**',
     'styleguide.config.js',
+    'src/nebula-library/**',
   ]),
 ]);
 
