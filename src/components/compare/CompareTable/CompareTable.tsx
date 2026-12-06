@@ -93,7 +93,7 @@ function GradeOrRmpRow<T>({
   rainbowColors,
 }: GradeOrRmpRowProps<T>) {
   const tooltipTitles: { [key: string]: string } = {
-    GPA: 'Sort by GPA',
+    GPA: 'Sort by Mean GPA',
     Rating: 'Sort by Rating',
     'Would Take Again': 'Sort by Would Take Again %',
     Difficulty: 'Sort by Difficulty',
@@ -430,9 +430,9 @@ export default function CompareTable({
         chosenSectionTypes,
       );
       if (order === 'asc') {
-        return aGrades.gpa - bGrades.gpa;
+        return aGrades.mean_gpa - bGrades.mean_gpa;
       }
-      return bGrades.gpa - aGrades.gpa;
+      return bGrades.mean_gpa - aGrades.mean_gpa;
     }
     if (
       orderBy === 'Rating' ||
@@ -504,7 +504,7 @@ export default function CompareTable({
               name="GPA"
               values={sortedResults.map((result) => result.grades)}
               getValue={(data) => {
-                return calculateGrades(data, chosenSemesters).gpa;
+                return calculateGrades(data, chosenSemesters).mean_gpa;
               }}
               formatValue={(value: number) => value.toFixed(2)}
               goodValue={4}
