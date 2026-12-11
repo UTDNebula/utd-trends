@@ -20,7 +20,12 @@ interface PreviewSectionGroupProps {
   >;
   showConflictMessage: () => void;
   index: number;
-  scoots?: { meetingIndex: number; day: string; scoot: number }[];
+  scoots?: {
+    meetingIndex: number;
+    day: string;
+    scoot: number;
+    backscoot: boolean;
+  }[];
   selected?: SectionsData[number];
 }
 

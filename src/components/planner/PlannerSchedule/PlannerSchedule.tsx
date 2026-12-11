@@ -198,6 +198,14 @@ export default function PlannerSchedule() {
         });
 
         const groupedSections = Object.values(groupedSectionsTemp);
+        type Occurrence = {
+          groupIndex: number;
+          meetingIndex: number;
+          day: string;
+          startTime: string;
+          endTime: string;
+          scoot: number;
+        };
 
         const occurrences = groupedSections.flatMap(
           (sectionGroup, groupIndex) => {
@@ -209,6 +217,7 @@ export default function PlannerSchedule() {
                 day,
                 startTime: meeting.start_time,
                 endTime: meeting.end_time,
+                scoot: 0,
               })),
             );
           },
@@ -216,8 +225,19 @@ export default function PlannerSchedule() {
 
         occurrences.sort(
           (a, b) =>
-            parseTime(a.startTime, [a.day]) - parseTime(b.startTime, [b.day]),
+            parseTime(a.startTime, [a.day]) - parseTime(b.startTime, [b.day]) ||
+            parseTime(b.endTime, [b.day]) - parseTime(a.endTime, [a.day]) ||
+            a.groupIndex - b.groupIndex, // break ties with the group index so occurrences from the same group are treated similarly
         );
+
+        const overlaps = (a: Occurrence, b: Occurrence) =>
+          a.day === b.day &&
+          a.startTime &&
+          a.endTime &&
+          b.startTime &&
+          b.endTime &&
+          parseTime(a.startTime, [a.day]) < parseTime(b.endTime, [b.day]) &&
+          parseTime(b.startTime, [b.day]) < parseTime(a.endTime, [a.day]);
 
         const scoots = groupedSections.map(
           () =>
@@ -225,27 +245,44 @@ export default function PlannerSchedule() {
               meetingIndex: number;
               day: string;
               scoot: number;
+              backscoot: boolean;
             }[],
         );
 
+        // give each occurrence the minimum scoot value that isn't occupied by an overlapping occurrence
         occurrences.forEach((occurrence, index) => {
-          let scoot = 0;
+          const occupied = new Set<number>();
           for (let i = 0; i < index; i++) {
             const previous = occurrences[i];
-            if (
-              previous.day === occurrence.day &&
-              previous.endTime &&
-              occurrence.startTime &&
-              parseTime(previous.endTime, [previous.day]) >
-                parseTime(occurrence.startTime, [occurrence.day])
-            ) {
-              scoot++;
-            }
+            if (overlaps(previous, occurrence)) occupied.add(previous.scoot);
           }
+          while (occupied.has(occurrence.scoot)) occurrence.scoot++;
+        });
+
+        // add backscoots to necessary occurrences
+
+        // A backscoot is added to an occurrence X if X has
+        // an overlapping occurrence Y that is scooted more
+        // than itself and either:
+        // 1. Y is fully contained within X, or
+        // 2. Y starts before X
+        occurrences.forEach((occurrence) => {
+          const start = parseTime(occurrence.startTime, [occurrence.day]);
+          const end = parseTime(occurrence.endTime, [occurrence.day]);
+          const backscoot = occurrences.some((other) => {
+            if (other.scoot <= occurrence.scoot || !overlaps(occurrence, other))
+              return false;
+            const otherStart = parseTime(other.startTime, [other.day]);
+            const otherEnd = parseTime(other.endTime, [other.day]);
+            return (
+              (start <= otherStart && otherEnd <= end) || otherStart < start
+            );
+          });
           scoots[occurrence.groupIndex].push({
             meetingIndex: occurrence.meetingIndex,
             day: occurrence.day,
-            scoot,
+            scoot: occurrence.scoot,
+            backscoot,
           });
         });
 

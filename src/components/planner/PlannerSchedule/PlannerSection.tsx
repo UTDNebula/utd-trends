@@ -10,7 +10,12 @@ import { Tooltip } from '@mui/material';
 import React, { useState } from 'react';
 
 interface PlannerSectionComponentProps {
-  scoots?: { meetingIndex: number; day: string; scoot: number }[];
+  scoots?: {
+    meetingIndex: number;
+    day: string;
+    scoot: number;
+    backscoot: boolean;
+  }[];
   sectionNumber: string;
   course: SearchQuery;
   color: { fill: string; outline: string; font: string; filter?: string };
@@ -212,12 +217,11 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
 
   return meetings.map((meeting, i) => {
     const makeBigger = Math.trunc(meeting.height) > 100;
-    const scoot =
-      props.scoots?.find(
-        (item) =>
-          item.meetingIndex === meeting.meetingIndex &&
-          item.day === meeting.day,
-      )?.scoot ?? 0;
+    const scootInfo = props.scoots?.find(
+      (item) =>
+        item.meetingIndex === meeting.meetingIndex && item.day === meeting.day,
+    );
+    const scoot = scootInfo?.scoot ?? 0;
     return (
       <Tooltip
         key={selectedSection._id + i}
@@ -245,18 +249,19 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
               '--offset': meeting.offset + '%',
               '--height': meeting.height + '%',
               '--left-offset': `${scoot * 15}%`,
+              '--right-offset': scootInfo?.backscoot ? '15%' : '0%',
               backgroundColor: currentColor.fill,
               borderColor: isHovered ? 'red' : currentColor.outline,
               color: currentColor.font,
               filter: currentColor.filter,
-              zIndex: scoot + (props.isPreview ? 0 : 10),
+              zIndex: scoot,
             } as React.CSSProperties
           }
           className={`col-start-[var(--start-col)] col-span-1 
             row-start-[var(--start-row)] row-span-1 relative 
             top-[var(--offset)] h-[var(--height)] overflow-hidden 
             rounded-xl border-2
-            ml-[var(--left-offset)] leading-relaxed ${props.isPreview ? 'cursor-pointer' : ''}`}
+            ml-[var(--left-offset)] mr-[var(--right-offset)] leading-relaxed ${props.isPreview ? 'cursor-pointer' : ''}`}
           onMouseEnter={() => {
             if (props.isPreview) {
               setIsHovered(true);
