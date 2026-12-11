@@ -199,65 +199,57 @@ export default function PlannerSchedule() {
 
         const groupedSections = Object.values(groupedSectionsTemp);
 
-        // Add scoot logic: scoot later sections right.
-        const sectionsWithScoot = groupedSections
-          .sort((a, b) => {
-            const aObj = a.selected ?? a.sections[0];
-            const bObj = b.selected ?? b.sections[0];
-            const timeA = aObj.meetings[0]?.start_time || '';
-            const timeB = bObj.meetings[0]?.start_time || '';
-            const daysA = aObj.meetings[0]?.meeting_days || [];
-            const daysB = bObj.meetings[0]?.meeting_days || [];
+        const occurrences = groupedSections.flatMap(
+          (sectionGroup, groupIndex) => {
+            const section = sectionGroup.selected ?? sectionGroup.sections[0];
+            return section.meetings.flatMap((meeting, meetingIndex) =>
+              meeting.meeting_days.map((day) => ({
+                groupIndex,
+                meetingIndex,
+                day,
+                startTime: meeting.start_time,
+                endTime: meeting.end_time,
+              })),
+            );
+          },
+        );
 
-            // Convert to comparable format (24-hour) with weekday consideration
-            return parseTime(timeA, daysA) - parseTime(timeB, daysB);
-          })
-          .map((sectionGroup, index, self) => {
-            // Calculate scoot value based on overlapping times
-            let scootCounter = 0;
+        occurrences.sort(
+          (a, b) =>
+            parseTime(a.startTime, [a.day]) - parseTime(b.startTime, [b.day]),
+        );
 
-            const previewSec =
-              sectionGroup.selected ?? sectionGroup.sections[0];
+        const scoots = groupedSections.map(
+          () =>
+            [] as {
+              meetingIndex: number;
+              day: string;
+              scoot: number;
+            }[],
+        );
 
-            const currentSection = previewSec;
-            const currentStartTime = currentSection?.meetings[0]?.start_time;
-            const currentDays = currentSection?.meetings[0]?.meeting_days || [];
-
-            // iterate through sections by start time.
-            // basically scoot ="number of sections overlapping with the current section"
-            // when we come across a start, scootCounter++
-            // when we come across an end, scootCounter--
-            for (let i = 0; i < index; i++) {
-              const prevSection = self[i].selected ?? self[i].sections[0];
-              const prevEndTime = prevSection?.meetings[0]?.end_time;
-              const prevDays = prevSection?.meetings[0]?.meeting_days || [];
-
-              if (prevEndTime && currentStartTime) {
-                const prevEndMinutes = parseTime(prevEndTime, prevDays);
-                const currentStartMinutes = parseTime(
-                  currentStartTime,
-                  currentDays,
-                );
-
-                // Check if sections meet on the same day and if there's overlap
-                const hasCommonDay = prevDays.some((day) =>
-                  currentDays.includes(day),
-                );
-
-                // If previous section hasn't ended yet and they meet on the same day, increment scoot
-                if (hasCommonDay && prevEndMinutes > currentStartMinutes) {
-                  scootCounter++;
-                }
-              }
+        occurrences.forEach((occurrence, index) => {
+          let scoot = 0;
+          for (let i = 0; i < index; i++) {
+            const previous = occurrences[i];
+            if (
+              previous.day === occurrence.day &&
+              previous.endTime &&
+              occurrence.startTime &&
+              parseTime(previous.endTime, [previous.day]) >
+                parseTime(occurrence.startTime, [occurrence.day])
+            ) {
+              scoot++;
             }
-
-            return {
-              sectionGroup,
-              scoot: scootCounter,
-            };
+          }
+          scoots[occurrence.groupIndex].push({
+            meetingIndex: occurrence.meetingIndex,
+            day: occurrence.day,
+            scoot,
           });
+        });
 
-        return sectionsWithScoot.flatMap(({ sectionGroup, scoot }, index) => {
+        return groupedSections.flatMap((sectionGroup, index) => {
           const firstItem = sectionGroup.selected || sectionGroup.sections[0];
 
           const courseKey =
@@ -285,7 +277,7 @@ export default function PlannerSchedule() {
                 plannerColorMap={plannerColorMap}
                 showConflictMessage={showConflictMessage}
                 index={index}
-                scoot={scoot}
+                scoots={scoots[index]}
                 selected={sectionGroup.selected}
               />
             );
@@ -324,7 +316,7 @@ export default function PlannerSchedule() {
                 color={color}
                 isPreview={!sectionGroup.selected}
                 canExpand={false}
-                scoot={scoot}
+                scoots={scoots[index]}
                 onSectionClick={() => {
                   setPlannerSection(
                     section,

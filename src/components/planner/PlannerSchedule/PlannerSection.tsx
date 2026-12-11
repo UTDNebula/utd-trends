@@ -10,7 +10,7 @@ import { Tooltip } from '@mui/material';
 import React, { useState } from 'react';
 
 interface PlannerSectionComponentProps {
-  scoot?: number;
+  scoots?: { meetingIndex: number; day: string; scoot: number }[];
   sectionNumber: string;
   course: SearchQuery;
   color: { fill: string; outline: string; font: string; filter?: string };
@@ -193,12 +193,18 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
         offsetTotalPercent.toString(),
         dayKey,
         (d_h * 60 + d_m).toString(),
+        j.toString(),
+        meeting_day,
       ]);
     }
   }
 
   return meetings.map((x: string[], i: number) => {
     const makeBigger = parseInt(x[2]) > 100;
+    const scoot =
+      props.scoots?.find(
+        (item) => item.meetingIndex === Number(x[6]) && item.day === x[7],
+      )?.scoot ?? 0;
     return (
       <Tooltip
         key={selectedSection._id + i}
@@ -225,12 +231,12 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
               '--start-row': x[1],
               '--offset': x[3] + '%',
               '--height': x[2] + '%',
-              '--left-offset': props.scoot ? `${props.scoot * 15}%` : '0%',
+              '--left-offset': `${scoot * 15}%`,
               backgroundColor: currentColor.fill,
               borderColor: isHovered ? 'red' : currentColor.outline,
               color: currentColor.font,
               filter: currentColor.filter,
-              zIndex: (props.scoot || 0) + (props.isPreview ? 0 : 10),
+              zIndex: scoot + (props.isPreview ? 0 : 10),
             } as React.CSSProperties
           }
           className={`col-start-[var(--start-col)] col-span-1 

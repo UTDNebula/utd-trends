@@ -20,7 +20,7 @@ interface PreviewSectionGroupProps {
   >;
   showConflictMessage: () => void;
   index: number;
-  scoot?: number;
+  scoots?: { meetingIndex: number; day: string; scoot: number }[];
   selected?: SectionsData[number];
 }
 
@@ -29,7 +29,7 @@ export default function PreviewSectionGroup({
   plannerColorMap,
   showConflictMessage,
   index,
-  scoot = 0,
+  scoots,
   selected,
 }: PreviewSectionGroupProps) {
   const { setPlannerSection } = useSharedState();
@@ -113,7 +113,7 @@ export default function PreviewSectionGroup({
                 ],
           [] as string[],
         )}
-        scoot={scoot}
+        scoots={scoots}
         onSectionClick={(course, sectionNumber, event) => {
           const targetElement = event?.currentTarget as HTMLElement;
           setPopoverAnchor(targetElement);
