@@ -198,66 +198,95 @@ export default function PlannerSchedule() {
         });
 
         const groupedSections = Object.values(groupedSectionsTemp);
+        type Occurrence = {
+          groupIndex: number;
+          meetingIndex: number;
+          day: string;
+          startTime: string;
+          endTime: string;
+          scoot: number;
+        };
 
-        // Add scoot logic: scoot later sections right.
-        const sectionsWithScoot = groupedSections
-          .sort((a, b) => {
-            const aObj = a.selected ?? a.sections[0];
-            const bObj = b.selected ?? b.sections[0];
-            const timeA = aObj.meetings[0]?.start_time || '';
-            const timeB = bObj.meetings[0]?.start_time || '';
-            const daysA = aObj.meetings[0]?.meeting_days || [];
-            const daysB = bObj.meetings[0]?.meeting_days || [];
+        const occurrences = groupedSections.flatMap(
+          (sectionGroup, groupIndex) => {
+            const section = sectionGroup.selected ?? sectionGroup.sections[0];
+            return section.meetings.flatMap((meeting, meetingIndex) =>
+              meeting.meeting_days.map((day) => ({
+                groupIndex,
+                meetingIndex,
+                day,
+                startTime: meeting.start_time,
+                endTime: meeting.end_time,
+                scoot: 0,
+              })),
+            );
+          },
+        );
 
-            // Convert to comparable format (24-hour) with weekday consideration
-            return parseTime(timeA, daysA) - parseTime(timeB, daysB);
-          })
-          .map((sectionGroup, index, self) => {
-            // Calculate scoot value based on overlapping times
-            let scootCounter = 0;
+        occurrences.sort(
+          (a, b) =>
+            parseTime(a.startTime, [a.day]) - parseTime(b.startTime, [b.day]) ||
+            parseTime(b.endTime, [b.day]) - parseTime(a.endTime, [a.day]) ||
+            a.groupIndex - b.groupIndex, // break ties with the group index so occurrences from the same group are treated similarly
+        );
 
-            const previewSec =
-              sectionGroup.selected ?? sectionGroup.sections[0];
+        const overlaps = (a: Occurrence, b: Occurrence) =>
+          a.day === b.day &&
+          a.startTime &&
+          a.endTime &&
+          b.startTime &&
+          b.endTime &&
+          parseTime(a.startTime, [a.day]) < parseTime(b.endTime, [b.day]) &&
+          parseTime(b.startTime, [b.day]) < parseTime(a.endTime, [a.day]);
 
-            const currentSection = previewSec;
-            const currentStartTime = currentSection?.meetings[0]?.start_time;
-            const currentDays = currentSection?.meetings[0]?.meeting_days || [];
+        const scoots = groupedSections.map(
+          () =>
+            [] as {
+              meetingIndex: number;
+              day: string;
+              scoot: number;
+              backscoot: boolean;
+            }[],
+        );
 
-            // iterate through sections by start time.
-            // basically scoot ="number of sections overlapping with the current section"
-            // when we come across a start, scootCounter++
-            // when we come across an end, scootCounter--
-            for (let i = 0; i < index; i++) {
-              const prevSection = self[i].selected ?? self[i].sections[0];
-              const prevEndTime = prevSection?.meetings[0]?.end_time;
-              const prevDays = prevSection?.meetings[0]?.meeting_days || [];
+        // give each occurrence the minimum scoot value that isn't occupied by an overlapping occurrence
+        occurrences.forEach((occurrence, index) => {
+          const occupied = new Set<number>();
+          for (let i = 0; i < index; i++) {
+            const previous = occurrences[i];
+            if (overlaps(previous, occurrence)) occupied.add(previous.scoot);
+          }
+          while (occupied.has(occurrence.scoot)) occurrence.scoot++;
+        });
 
-              if (prevEndTime && currentStartTime) {
-                const prevEndMinutes = parseTime(prevEndTime, prevDays);
-                const currentStartMinutes = parseTime(
-                  currentStartTime,
-                  currentDays,
-                );
+        // add backscoots to necessary occurrences
 
-                // Check if sections meet on the same day and if there's overlap
-                const hasCommonDay = prevDays.some((day) =>
-                  currentDays.includes(day),
-                );
-
-                // If previous section hasn't ended yet and they meet on the same day, increment scoot
-                if (hasCommonDay && prevEndMinutes > currentStartMinutes) {
-                  scootCounter++;
-                }
-              }
-            }
-
-            return {
-              sectionGroup,
-              scoot: scootCounter,
-            };
+        // A backscoot is added to an occurrence X if X has
+        // an overlapping occurrence Y that is scooted more
+        // than itself and either:
+        // 1. Y is fully contained within X, or
+        // 2. Y starts before X
+        occurrences.forEach((occurrence) => {
+          const start = parseTime(occurrence.startTime, [occurrence.day]);
+          const end = parseTime(occurrence.endTime, [occurrence.day]);
+          const backscoot = occurrences.some((other) => {
+            if (other.scoot <= occurrence.scoot || !overlaps(occurrence, other))
+              return false;
+            const otherStart = parseTime(other.startTime, [other.day]);
+            const otherEnd = parseTime(other.endTime, [other.day]);
+            return (
+              (start <= otherStart && otherEnd <= end) || otherStart < start
+            );
           });
+          scoots[occurrence.groupIndex].push({
+            meetingIndex: occurrence.meetingIndex,
+            day: occurrence.day,
+            scoot: occurrence.scoot,
+            backscoot,
+          });
+        });
 
-        return sectionsWithScoot.flatMap(({ sectionGroup, scoot }, index) => {
+        return groupedSections.flatMap((sectionGroup, index) => {
           const firstItem = sectionGroup.selected || sectionGroup.sections[0];
 
           const courseKey =
@@ -285,7 +314,7 @@ export default function PlannerSchedule() {
                 plannerColorMap={plannerColorMap}
                 showConflictMessage={showConflictMessage}
                 index={index}
-                scoot={scoot}
+                scoots={scoots[index]}
                 selected={sectionGroup.selected}
               />
             );
@@ -324,7 +353,7 @@ export default function PlannerSchedule() {
                 color={color}
                 isPreview={!sectionGroup.selected}
                 canExpand={false}
-                scoot={scoot}
+                scoots={scoots[index]}
                 onSectionClick={() => {
                   setPlannerSection(
                     section,

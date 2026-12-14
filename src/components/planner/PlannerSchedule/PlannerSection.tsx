@@ -10,7 +10,12 @@ import { Tooltip } from '@mui/material';
 import React, { useState } from 'react';
 
 interface PlannerSectionComponentProps {
-  scoot?: number;
+  scoots?: {
+    meetingIndex: number;
+    day: string;
+    scoot: number;
+    backscoot: boolean;
+  }[];
   sectionNumber: string;
   course: SearchQuery;
   color: { fill: string; outline: string; font: string; filter?: string };
@@ -29,6 +34,17 @@ interface PlannerSectionComponentProps {
     isHovered: boolean,
   ) => void;
 }
+
+type MeetingOccurrence = {
+  col: number;
+  startRow: number;
+  height: number;
+  offset: number;
+  dayKey: string;
+  duration: number;
+  meetingIndex: number;
+  day: string;
+};
 
 const previewColor = (color: {
   fill: string;
@@ -140,7 +156,7 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
       : previewColor(props.color)
     : props.color;
 
-  const meetings: string[][] = [];
+  const meetings: MeetingOccurrence[] = [];
   for (let j = 0; j < selectedSection.meetings.length; j++) {
     const meeting = selectedSection.meetings[j];
     for (const meeting_day of meeting.meeting_days) {
@@ -186,19 +202,26 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
         .map((day) => (day === 'Thursday' ? 'Z' : day.charAt(0)))
         .join('');
 
-      meetings.push([
-        col.toString(),
-        startRow.toString(),
-        lengthPercentHour.toString(),
-        offsetTotalPercent.toString(),
+      meetings.push({
+        col,
+        startRow,
+        height: lengthPercentHour,
+        offset: offsetTotalPercent,
         dayKey,
-        (d_h * 60 + d_m).toString(),
-      ]);
+        duration: d_h * 60 + d_m,
+        meetingIndex: j,
+        day: meeting_day,
+      });
     }
   }
 
-  return meetings.map((x: string[], i: number) => {
-    const makeBigger = parseInt(x[2]) > 100;
+  return meetings.map((meeting, i) => {
+    const makeBigger = Math.trunc(meeting.height) > 100;
+    const scootInfo = props.scoots?.find(
+      (item) =>
+        item.meetingIndex === meeting.meetingIndex && item.day === meeting.day,
+    );
+    const scoot = scootInfo?.scoot ?? 0;
     return (
       <Tooltip
         key={selectedSection._id + i}
@@ -221,23 +244,24 @@ export default function PlannerSection(props: PlannerSectionComponentProps) {
           type="button"
           style={
             {
-              '--start-col': x[0],
-              '--start-row': x[1],
-              '--offset': x[3] + '%',
-              '--height': x[2] + '%',
-              '--left-offset': props.scoot ? `${props.scoot * 15}%` : '0%',
+              '--start-col': meeting.col,
+              '--start-row': meeting.startRow,
+              '--offset': meeting.offset + '%',
+              '--height': meeting.height + '%',
+              '--left-offset': `${scoot * 15}%`,
+              '--right-offset': scootInfo?.backscoot ? '15%' : '0%',
               backgroundColor: currentColor.fill,
               borderColor: isHovered ? 'red' : currentColor.outline,
               color: currentColor.font,
               filter: currentColor.filter,
-              zIndex: (props.scoot || 0) + (props.isPreview ? 0 : 10),
+              zIndex: scoot,
             } as React.CSSProperties
           }
           className={`col-start-[var(--start-col)] col-span-1 
             row-start-[var(--start-row)] row-span-1 relative 
             top-[var(--offset)] h-[var(--height)] overflow-hidden 
             rounded-xl border-2
-            ml-[var(--left-offset)] leading-relaxed ${props.isPreview ? 'cursor-pointer' : ''}`}
+            ml-[var(--left-offset)] mr-[var(--right-offset)] leading-relaxed ${props.isPreview ? 'cursor-pointer' : ''}`}
           onMouseEnter={() => {
             if (props.isPreview) {
               setIsHovered(true);
